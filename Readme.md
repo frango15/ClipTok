@@ -1,7 +1,7 @@
 ClipTok
 
 
-A app for using AI automation to clip and fully edit shorts for you from your long-form content and your media libary. 
+A web app for using AI automation to clip and fully edit shorts for you from your long-form content and your media libary. 
 
 Content is created with Remotion. 
 
