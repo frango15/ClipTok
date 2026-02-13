@@ -1,0 +1,30 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Video {
+  id             String   @id @default(cuid())
+  path           String   // Path or URL to the local video file
+  duration       Float    // Total duration in seconds
+  analysis       String?  // JSON blob for storing Ollama analysis (e.g., mood, keywords)
+  frames         String?  // JSON blob storing paths to extracted frames
+  createdAt      DateTime @default(now())
+  clips          Clip[]
+}
+
+model Clip {
+  id             String   @id @default(cuid())
+  videoId        String
+  startTime      Float    // Start time in seconds
+  endTime        Float    // End time in seconds
+  status         String   @default("PENDING") // PENDING, LIKED, DISCARDED
+  instructions   String?  // Additional editing instructions (e.g., "add subtitles", "cut awkward pause")
+  createdAt      DateTime @default(now())
+  
+  video          Video    @relation(fields: [videoId], references: [id])
+}
